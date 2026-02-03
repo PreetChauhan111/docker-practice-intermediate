@@ -1,0 +1,26 @@
+services:
+  backend:
+    image: node-backend
+    container_name: backend
+    networks:
+      - mern-net
+    ports:
+      - 4000:4000
+    secrets:
+      - API_KEY
+  frontend:
+    depends_on:
+      - backend
+    image: node-frontend
+    container_name: frontend
+    networks:
+      - mern-net
+    ports:
+      - 3000:3000
+    
+networks:
+  mern-net:
+
+secrets:
+  API_KEY:
+    file: ./secrets/api_key.txt

@@ -1,0 +1,27 @@
+services:
+  backend:
+    image: node-backend
+    container_name: backend
+    ports:
+      - 4000:4000
+    networks:
+      - mern-net
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:4000/api', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"]
+      interval: 10s
+      timeout: 10s
+      retries: 3
+    
+  frontend:
+    depends_on:
+      backend:
+        condition: service_healthy
+    image: node-frontend
+    container_name: frontend
+    ports:
+      - 3000:3000
+    networks:
+      - mern-net
+
+networks:
+  mern-net:

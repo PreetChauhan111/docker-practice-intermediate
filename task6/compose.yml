@@ -1,0 +1,24 @@
+networks:
+  mern-net: 
+services:
+
+  backend:
+    container_name: backend
+    image: node-backend
+    ports:
+      - 4000:4000
+    networks:
+      - mern-net
+
+  frontend:
+    depends_on: 
+      - backend
+    container_name: frontend
+    image: node-frontend
+    ports:
+      - 3000:3000
+    networks:
+      - mern-net
+
+
+# command: sh -c "ping http://backend:4000 && npm start"
